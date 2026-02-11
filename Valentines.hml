@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Be My Valentine?</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ffd6e8, #ffeef7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    text-align: center;
+    overflow: hidden;
+    transition: 0.5s;
+}
+
+.container {
+    padding: 20px;
+}
+
+h1 {
+    font-size: 1.8rem;
+    color: #ff4f81;
+    margin-bottom: 20px;
+    transition: 0.3s;
+}
+
+input[type="text"] {
+    padding: 10px;
+    font-size: 16px;
+    border-radius: 25px;
+    border: 2px solid #ff4f81;
+    width: 70%;
+    margin-bottom: 15px;
+}
+
+button {
+    padding: 12px 25px;
+    margin: 10px;
+    font-size: 16px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#yesBtn {
+    background-color: #ff4f81;
+    color: white;
+    box-shadow: 0 5px 15px rgba(255, 79, 129, 0.4);
+}
+
+#noBtn {
+    background-color: white;
+    color: #ff4f81;
+    border: 2px solid #ff4f81;
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+img {
+    width: 180px;
+    margin-top: 20px;
+    border-radius: 20px;
+}
+
+/* Floating hearts */
+.heart {
+    position: absolute;
+    color: #ff4f81;
+    animation: floatUp 6s linear infinite;
+    font-size: 20px;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(100vh);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-10vh);
+        opacity: 0;
+    }
+}
+
+.sadTheme {
+    background: linear-gradient(135deg, #d6e6ff, #eef5ff);
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="mainContainer">
+    <h1 id="question">Hi there! What’s your name? 💖</h1>
+    <input type="text" id="nameInput" placeholder="Type your name here" />
+    <br>
+    <button onclick="submitName()">Submit 🌸</button>
+</div>
+
+<script>
+let userName = "";
+let noClickCount = 0;
+
+function submitName() {
+    const input = document.getElementById("nameInput").value.trim();
+    if(input === "") {
+        alert("Please enter your name! 🥺");
+        return;
+    }
+    userName = input;
+    
+    // Change container to question
+    document.getElementById("mainContainer").innerHTML = `
+        <h1 id="question">Hey ${userName}! Will you be my Valentine? 💖</h1>
+        <button id="yesBtn" onclick="yesAnswer()">Yes 💕</button>
+        <button id="noBtn" onclick="noAnswer()">No 🥺</button>
+        <div id="imageContainer"></div>
+    `;
+}
+
+function yesAnswer() {
+    document.getElementById("question").innerHTML = 
+        "YAYYYY 💖 I can't wait for our cute date, " + userName + " 🥰🌸";
+    document.getElementById("imageContainer").innerHTML =
+        "<img src='https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif'>";
+    document.getElementById("yesBtn").style.display = "none";
+    document.getElementById("noBtn").style.display = "none";
+    createHearts();
+}
+
+function noAnswer() {
+    noClickCount++;
+    document.body.classList.add("sadTheme");
+
+    let questionText = "";
+    if (noClickCount === 1) {
+        questionText = `Aww 🥺 are you sure, ${userName}? I’ll bring snacks and flowers 🌸💕`;
+    } else if (noClickCount === 2) {
+        questionText = `Pleaseee ${userName}? I promise it will be the best day ever 🍫💖`;
+    } else {
+        questionText = `Okay last chance, ${userName}... will you say yes now? 🥹💕`;
+        document.getElementById("noBtn").style.display = "none"; // Remove No button
+    }
+
+    document.getElementById("question").innerHTML = questionText;
+    document.getElementById("imageContainer").innerHTML =
+        "<img src='https://media.giphy.com/media/OPU6wzx8JrHna/giphy.gif'>";
+}
+
+function createHearts() {
+    setInterval(() => {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "💖";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = Math.random() * 20 + 15 + "px";
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 6000);
+    }, 300);
+}
+</script>
+
+</body>
+</html>
+
